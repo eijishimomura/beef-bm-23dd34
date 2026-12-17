@@ -181,6 +181,8 @@
     document.title = m.title;
     document.getElementById('title').textContent = m.title;
     document.getElementById('status').textContent = m.status;
+    /* 既定文は index.html にある。meta.policy があるときだけ差し替える */
+    if (m.policy) document.getElementById('policy').textContent = m.policy;
     document.getElementById('sub').textContent = m.edition + '　' + FARMS.length + '区分'
       + (ym.length > 1 ? '　' + ym[0] + '年' + Number(ym[1]) + '月' : '');
     tabs.farm.addEventListener('click', function () { go(''); });

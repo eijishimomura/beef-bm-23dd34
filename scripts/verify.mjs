@@ -58,13 +58,13 @@ for (const f of D.farms) {
     if (f['note' + i.no]) add('6b 注記の本文', c.text.includes(f['note' + i.no]), where);
     const peers = D.farms.filter((o) => o.group === f.group && o[i.k] !== null);
     if (v === null) continue;
-    if (peers.length < 2) { add('4 帯を描かない', !c.me && c.text.includes('並べられません'), where); continue; }
+    if (peers.length < 2) { add('4 ものさしを描かない', !c.me && c.text.includes('並べられません'), where); continue; }
     const vs = peers.map((o) => o[i.k]), lo = Math.min(...vs), hi = Math.max(...vs), w = hi - lo || Math.abs(hi) * 0.1 || 1;
     const a = lo - w * 0.18, b = hi + w * 0.18, pos = (x) => (x - a) / (b - a) * 100;
-    add('4 帯の位置', Math.abs(parseFloat(c.me) - pos(v)) < 0.011, `${where} ${c.me}`);
+    add('4 ものさしの位置', Math.abs(parseFloat(c.me) - pos(v)) < 0.011, `${where} ${c.me}`);
     const got = c.pts.map(parseFloat).sort((x, y) => x - y), want = peers.filter((o) => o !== f).map((o) => pos(o[i.k])).sort((x, y) => x - y);
-    add('4 帯の位置', got.length === want.length && got.every((g, n) => Math.abs(g - want[n]) < 0.011), where + ' ほかの農場');
-    add('4 帯の両端', num(c.ends[0]) === expected(lo, i) && num(c.ends.at(-1)) === expected(hi, i), where);
+    add('4 ものさしの位置', got.length === want.length && got.every((g, n) => Math.abs(g - want[n]) < 0.011), where + ' ほかの農場');
+    add('4 ものさしの両端', num(c.ends[0]) === expected(lo, i) && num(c.ends.at(-1)) === expected(hi, i), where);
     add('5 ツールチップ', c.tips.every((t) => t === 'ほかの農場'), where);
   }
   if (f.i5 !== null) add('3 指標5＝3÷4', Math.abs(num(cards[4].val) - num(cards[2].val) / num(cards[3].val)) <= 0.00051, f.code);
