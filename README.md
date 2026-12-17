@@ -21,6 +21,8 @@ node scripts/verify.mjs <html のパスまたは URL> <farms.json>
 - 出せない指標は `null`。`0` は「0だった」という意味になる
 - `note<指標番号>` は指標の注記、`note_head` は農場全体、`note_period` は期間の注記
 - `meta.policy` を入れると、ヘッダーの説明文がその文になる。無ければ `index.html` に書いた既定文が出る
+- `better` は `high` / `low` / `balance` の3つ。`balance` は「どちらが良いとは決めない」指標で、
+  `dir_text` に画面へ出す一文を書く。肥育日数がこれにあたる（ブランドの飼養管理で日数が決まる農場があるため）
 - `src` と `period` は必須。書き間違いは事務局向け画面の上に出る
 
 ## 画面の決まり

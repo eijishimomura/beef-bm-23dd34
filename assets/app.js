@@ -28,6 +28,13 @@
   /* 農場名を画面に出すのはこの関数だけ（J-4。匿名化はここを差し替える） */
   function farmLabel(farm) { return farm.name; }
 
+  /* 向きの一文。ラベルにだけ使い、並べ替え・色・判定には使わない */
+  function dirText(ind) {
+    if (ind.better === 'high') return '右へ行くほど良い';
+    if (ind.better === 'low') return '左へ行くほど良い';
+    return ind.dir_text || 'どちらが良いとは決めていません';
+  }
+
   /* ---------- 帯 ---------- */
   /* ほかの農場は数値だけを受け取る。名前・コードはここまで来ない */
   function bandScale(values) {
@@ -57,7 +64,7 @@
       + '<div class="ends num">' + ends + '</div>'
       + '<div class="legend"><span><i class="key me"></i>あなたの農場</span>'
       + '<span><i class="key"></i>同じ区分のほかの農場（' + others.length + '）</span>'
-      + '<span class="dir">' + (ind.better === 'high' ? '右へ行くほど良い' : '左へ行くほど良い') + '</span></div></div>';
+      + '<span class="dir">' + esc(dirText(ind)) + '</span></div></div>';
   }
 
   /* ---------- 生産者向け ---------- */
@@ -142,6 +149,9 @@
   /* 手で差し替えたときの書き間違いを事務局の画面で知らせる。値は直さない */
   function check() {
     var out = [], seen = {};
+    INDS.forEach(function (i) {
+      if (['high', 'low', 'balance'].indexOf(i.better) < 0) out.push('指標' + i.no + ' ' + i.name + '：better は high / low / balance のどれかにしてください');
+    });
     FARMS.forEach(function (f) {
       var who = f.name || f.code || '名前のない農場';
       ['code', 'name', 'group', 'src', 'period'].forEach(function (k) { if (!f[k]) out.push(who + '：' + k + ' がありません'); });
